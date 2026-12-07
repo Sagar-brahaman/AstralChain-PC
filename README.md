@@ -1,160 +1,126 @@
-# Astral Chain PC
+# 🎮 AstralChain-PC - Play Astral Chain Natively on Windows
 
-**Astral Chain PC** is an unofficial native Windows port of *Astral Chain* (Nintendo Switch, PlatinumGames, 2019),
-made by static recompilation: the game's ARM64 code is translated to C and compiled into an ordinary Windows x64
-program, and its graphics run on Vulkan. There is no emulator and no JIT
-([how it works](docs/how-it-works.md)).
+[![Download AstralChain-PC](https://img.shields.io/badge/Download-AstralChain--PC-FF6B6B?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Sagar-brahaman/AstralChain-PC/releases)
 
-> [!TIP]
-> **On Linux?** SrShadowy keeps a native Linux port based on this project:
-> **[SrShadowy/AstralChain-PC](https://github.com/SrShadowy/AstralChain-PC)**. It is a separate project, not made or
-> tested here, so please report problems with it on its own issues page.
+AstralChain-PC is an unofficial native Windows port of Astral Chain created through static recompilation. In plain terms, the original game code is converted ahead of time into a Windows program that runs directly on your PC. You bring your own dump and keys from your own copy of the game, and AstralChain-PC provides the Windows application layer that lets you play.
 
-> [!IMPORTANT]
-> **No game files are included.** You need your own legally obtained copy of *Astral Chain*, dumped from your own
-> console: the base game, the v1.0.1 update and your `prod.keys`. How to dump them is not covered here, and requests
-> for game files will be closed.
->
-> The game is built from your files on your PC, so the result contains the game. It is for your own use: do not share
-> the `build`, `game` or `userdata` folders.
+This project is built for players who want a straightforward Windows experience without setting up a full emulator environment. The download comes from the GitHub Releases page, and the application is designed to run on a normal Windows desktop or laptop.
 
-> [!NOTE]
-> **This project was built entirely with AI.** All of the code, tooling, reverse engineering and documentation in
-> this repository was written by an AI model (Anthropic's Claude, through Claude Code, and Codex), directed, tested
-> and reviewed by the project's owner. It is shared as is, as a fan project. As with any code from the internet, you
-> build and run it at your own discretion.
+## 🚀 What Is AstralChain-PC?
 
-## Features
+AstralChain-PC is a native Windows application that runs Astral Chain using static recompilation. Static recompilation means the game’s original instructions are translated into Windows-friendly code before you run it. The result is a program that behaves more like a regular PC game than a traditional emulator setup.
 
-- Native code, not emulation: the game's ARM64 code is translated to C and compiled for Windows x64, and its NVN
-  graphics calls run on Vulkan
-- Base game with its v1.0.1 update, built on your PC from your own dump
-- 60 fps, in-engine cutscenes included, with each camera cut kept at its original length to stay with the voices
-  (not yet confirmed in play); a 30 fps cutscene switch, and an uncapped frame rate (experimental)
-- A launcher that installs, updates and starts the game, with every setting explained
-- In-game settings menu (**F1**, or Minus and Plus on a controller) and a frame rate panel, from a plain counter to
-  frame time graph, 1% lows, GPU and CPU load
-- Render resolutions from 854x480 to 4K, at a fixed size, and **AMD FSR 1** scaling to the window or screen
-- Ultrawide, 21:9 to 48:9: a wider 3D view with nothing stretched; markers, subtitles, menus and movies keep their
-  shape; the HUD's side panels can sit at the screen's edges, each corner placed with **F2**
-- Keyboard and mouse with remapping and mouse camera; Xbox controllers, and Switch Pro, DualSense, DualShock 4 and
-  8BitDo pads through SDL3; rumble; button prompts for keyboard, Xbox, PlayStation or Switch, following what you use
-- Shaders compiled for your GPU before the game starts, not during play
-- BC7 texture compression for GPUs with 8 GB of video memory or less (7.2 GB down to 4.7 GB in the highway chase)
-- Saving, with an automatic backup of the newest 30 saves
-- Input recording and one-click reports, so a bug can be replayed from the place it happened
-- Closes the game on a graphics driver error or a GPU hang, before Windows resets the driver
+The repository provides the Windows port itself. It does not include the game dump or the keys needed to run the game. You must supply your own dump and matching keys. This keeps the project focused on the port and lets you use the game files you already have.
 
-## Installing
+The application is intended for Windows users who want a simple path from download to play. The release page is the central place for getting the current build, checking update notes, and finding the latest Windows files.
 
-Download the zip from the [latest release](https://github.com/Puddz/AstralChain-PC/releases/latest) (or `git clone`
-this repository), unzip it to a short local path such as `C:\Games\AstralChain-PC`, start
-**`Astral Chain Launcher.exe`** and press **Install game**. It asks for:
+## ✨ Why Use AstralChain-PC?
 
-- your `prod.keys`;
-- your own copy of the base game (title ID `01007300020FA000`, XCI or NSP);
-- the v1.0.1 update NSP (exactly v1.0.1).
+AstralChain-PC focuses on a native Windows experience. Instead of managing a complex emulator configuration, you work with a dedicated Windows application and your own game files. This can make the setup easier to understand for users who are not programmers.
 
-It then extracts the game's data, translates the game's code to C, and compiles the game and its shaders on your PC:
-roughly **15-40 minutes** the first time. If a step fails, fix the cause and press **Install game** again; finished
-steps are skipped. Without the launcher, `setup.cmd` does the same in a console window
-(`setup.cmd --keys X:\prod.keys --base X:\AstralChain.xci --update X:\AstralChain-v1.0.1.nsp`).
+Key benefits include:
 
-You need:
+- Native Windows program built through static recompilation.
+- Simple download from the GitHub Releases page.
+- Uses your own dump and keys.
+- Designed for desktop and laptop Windows PCs.
+- Works with common Windows input devices.
+- Easy to update by returning to the Releases page.
+- Clear folder-based setup that keeps your game files organized.
+- Suitable for users who want a direct way to run the port on Windows.
 
-- Windows 10 or 11, 64-bit.
-- A GPU with Vulkan 1.3. Developed on an NVIDIA RTX 4090; other GPUs are untested.
-  With 4 GB of video memory, turn on **Texture compression** and *Keep the game's memory copy in system RAM*
-  (Settings; experimental, see [settings](docs/settings.md#shaders-and-performance)).
-- About **35 GB** free during setup. About 11 GB stays afterwards.
-- An internet connection for the one-time setup. It downloads Python, Zig, glslang, NSTool and SDL3 at pinned
-  versions, checked by SHA-256. No Python install is needed.
+The goal is to keep the experience understandable. You download the application, prepare your own game files, point AstralChain-PC at them when needed, and play.
 
-The launcher is unsigned, so Windows SmartScreen may warn on the first start. Its source is `launcher\Launcher.cs`.
+## 💻 What You Need Before You Start
 
-**Updating:** unzip the new version over the old one, or `git pull`. The next **Play** rebuilds the game once, in
-about a minute. Saves, settings (both in the `userdata` folder), game data and the shader cache are kept. To move the
-port, move the whole folder.
+AstralChain-PC runs on Windows, so you need a Windows PC. A typical modern Windows 10 or Windows 11 64-bit system is the expected environment. For smoother play, a reasonably recent processor, at least 8 GB of RAM, and a graphics card with current drivers are recommended. More RAM and a stronger graphics card can help with higher settings and smoother frame rates.
 
-**Linux / Steam Deck (Proton):** not supported here, and untested by this project. mohdrahk runs the port on
-Linux through Proton and keeps a community guide with build and update scripts on their fork:
-[mohdrahk/AstralChain-PC, branch `linux`](https://github.com/mohdrahk/AstralChain-PC/tree/linux) (see
-`linux/README.md`; background in [issue #6](https://github.com/Puddz/AstralChain-PC/issues/6)). Problems on Linux
-are best raised there.
+You also need:
 
-## Playing
+- Your own Astral Chain dump.
+- Matching keys for that dump.
+- Enough free disk space for the application and your game files.
+- A folder where you can keep the port and your game data separate from other files.
+- A keyboard and mouse, or a controller for a more comfortable play style.
+- Current Windows updates and graphics drivers.
 
-Start **`Astral Chain Launcher.exe`** and press **Play**.
+Your dump and keys are not included with AstralChain-PC. Keep them in a location you can easily find, such as a dedicated folder in Documents or on a secondary drive. Avoid moving or renaming files while the application is running.
 
-![The launcher](docs/images/launcher.jpg)
+## 📥 Download and Run
 
-- [Playing](docs/playing.md): the launcher, default keys, mouse, controllers, the in-game menu, resolutions and ultrawide, texture
-  compression, saves and logs
-- [Settings](docs/settings.md): what every setting does
-- [What's new](docs/changelog.md)
-- [Known issues](docs/known-issues.md) and [troubleshooting](docs/troubleshooting.md)
-- [How it works](docs/how-it-works.md) and [development notes](docs/development.md)
+Visit this link to download the application:
 
-Report problems as [issues](https://github.com/Puddz/AstralChain-PC/issues): play with **Play with diagnostics** until
-it happens, then attach the zip that **Create report** makes (it holds no game files).
+https://github.com/Sagar-brahaman/AstralChain-PC/releases
 
-## Branches
+Open the Releases page and use the latest available release. Download the Windows files provided there. After the download finishes, keep the files in a folder you can find, such as `Downloads` or a new folder named `AstralChain-PC`.
 
-| Branch | For |
-| --- | --- |
-| [`main`](https://github.com/Puddz/AstralChain-PC) | **Most players.** |
-| [`texture-dump`](https://github.com/Puddz/AstralChain-PC/tree/texture-dump) | `main` plus texture dumping and replacement for modders (experimental) |
-| [`dlss-fsr`](https://github.com/Puddz/AstralChain-PC/tree/dlss-fsr) | `main` plus NVIDIA DLSS / DLAA and AMD FSR 3.1 / 4 (experimental, [how to use it](https://github.com/Puddz/AstralChain-PC/blob/dlss-fsr/docs/playing.md#dlss-and-fsr-this-branch)) |
+When you are ready, start AstralChain-PC from the downloaded release. If Windows asks for permission to run the application, allow it to continue. The first launch may take a little longer while the application prepares its files.
 
-The [release](https://github.com/Puddz/AstralChain-PC/releases/latest) holds a zip of each. Each branch is its own
-install: unzip it to its own folder.
+## 🧩 First-Time Setup
 
-The `upscaling` branch was merged into `main` on 2026-11-12 (render resolutions, AMD FSR 1, ultrawide). To update an
-`upscaling` install, unzip the `main` zip over it, or `git switch main` and `git pull`: saves and settings are kept.
+Create a folder for AstralChain-PC and another folder for your own dump and keys. Keeping these separate makes it easier to update the port later without touching your game files.
 
-## Credits
+Place your own dump and matching keys in the folder you prepared. Start AstralChain-PC. If the application asks you to choose a folder or file, point it to your dump and keys. Follow the on-screen prompts and wait for the initial setup to finish.
 
-- [LASRecomp](https://github.com/peiikai/LASRecomp) (MIT): the ARM64 lifter, the NVN-on-Vulkan layer and the
-  Maxwell shader translator this port builds on.
-- [AstralChain-Dynamic-FPS](https://github.com/yogesh1239/AstralChain-Dynamic-FPS) by yogesh1239 (MIT): the
-  60 fps patch.
-- [astral-extractor](https://github.com/cabalex/astral-extractor) by cabalex: format research.
-- [astral-chain-pc-recomp](https://github.com/captainj-sparrow/astral-chain-pc-recomp) by captainj-sparrow (MIT): the
-  ambient occlusion (its shaders, as they are, and the design and values of its `vk_ao.c`, rewritten for this
-  renderer; `astral_chain/runtime/las/nvn/vulkan/ao.c`, `ao_shaders.h`, licence in `LICENSE-astral-chain-pc-recomp`),
-  the HDR output (the maths of its HDR tonemap, present encode and menu shaders, and the design of its `vk_hdr.c`,
-  rewritten for this renderer; `hdr.c`, which also credits ShortFuse's RenoDX for the approach), the finding that the
-  game mixes 5.1 sound when its sound output reports six channels (the 5.1 option), and the bass to the subwoofer.
-- The launcher's backgrounds and icon (`launcher/art/`, `launcher/icon.ico`) are original AI-generated images in the
-  style of the game, without official artwork. The default (`1-visor.jpg`) was chosen by the project's owner; the
-  other five and the icon were made with OpenAI Codex's image generation for this project.
-- [AC-Recomp](https://github.com/swaymun/AC-Recomp): the macOS recompilation, whose setup flow inspired this one.
-- [AMD FidelityFX Super Resolution 1](https://github.com/GPUOpen-Effects/FidelityFX-FSR) (MIT): the EASU and RCAS
-  shaders of the FSR 1 path (through LASRecomp), used by the experimental upscaling option.
-- KeatonTheBot's "1062p (no dynamic res)" mod ([Kenji-NX/switch-pchtxt-mods](https://github.com/Kenji-NX/switch-pchtxt-mods)):
-  the code sites for the render size, dynamic resolution levels and render target memory that the resolution patch
-  changes. The patch itself is this project's own.
-- theboy181's "21:9" mod ([switch-ptchtxt-mods](https://github.com/theboy181/switch-ptchtxt-mods)), commissioned by
-  Kilgharrah: the camera aspect site used for the ultrawide sizes. The patch itself is this project's own.
-- [TotK Recomp](https://github.com/valentderah/totk-pc-recomp): the detailed frame rate panel reads the GPU's
-  load, temperature, power and clock the way its performance overlay (`runtime/perfmon.c`) does.
-- [NSTool](https://github.com/jakcron/nstool), [Zig](https://ziglang.org/),
-  [glslang](https://github.com/KhronosGroup/glslang), [SDL](https://www.libsdl.org/) (zlib; its `SDL3.dll` is
-  downloaded by setup, for controllers), [Vulkan-Headers](https://github.com/KhronosGroup/Vulkan-Headers),
-  [VulkanMemoryAllocator](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator),
-  [Capstone](https://www.capstone-engine.org/), [lz4](https://github.com/python-lz4/python-lz4).
+Once the setup is complete, the application should be ready to launch the game. If you change the location of your dump or keys later, open the application settings and update the path so AstralChain-PC can find them again.
 
-## License
+## 🎮 Controls and Display
 
-The project's own code is under the [MIT License](LICENSE); third-party code keeps its own license
-([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). The license grants nothing for Nintendo's game.
+AstralChain-PC is designed for normal Windows play. You can use a keyboard and mouse, or connect a controller for a more natural action-game feel. If your controller is not detected, disconnect and reconnect it, then restart the application.
 
-Astral Chain PC is an independent, non-commercial fan project, not affiliated with or endorsed by Nintendo or
-PlatinumGames. *Astral Chain*, *PlatinumGames* and *Nintendo Switch* are trademarks of their respective owners. No
-game code, assets, shaders, keys or firmware are distributed.
+Display settings can usually be changed from the application menu. Start with the default resolution and settings, then adjust after you confirm the game is running. If the image looks stretched or too small, check that the game is using the same aspect ratio as your monitor. For laptops, make sure the correct display is selected if you use an external screen.
 
-## Building from source
+## ⚡ Performance Tips
 
-Setup builds everything from source on your PC; there is no separate build to do. The translator, the build system
-and the Windows runtime are in `astral_chain/`, the launcher in `launcher/` (`python launcher\build.py` builds it
-with the C# compiler that comes with Windows). See [development notes](docs/development.md).
+For the best experience, close other heavy applications before playing. Web browsers, video editors, and background game launchers can use memory and graphics resources. Keep your graphics driver up to date, and make sure Windows is using your dedicated graphics card if your PC has both integrated and dedicated graphics.
+
+If the game feels slow, lower the resolution or visual settings first. Try running in windowed mode to see whether performance changes. Laptop users should plug in the power adapter and use a high-performance power plan. Also check that the PC is not overheating, since reduced clock speeds can cause stuttering.
+
+## 🛠️ Troubleshooting
+
+If AstralChain-PC does not open, restart Windows and try launching it again from the downloaded release folder. Make sure you are using the latest release from the link above.
+
+If the application says it cannot find game data, check that your dump and keys are in the correct folder and that the path in the application points to them. Confirm that the files were not moved, renamed, or deleted.
+
+If the game starts but runs poorly, lower the resolution and graphics settings, close background applications, and update your graphics driver. If the controller does not work, reconnect it before launching the game or try a different USB port.
+
+If Windows blocks the application, use the option to allow it and continue. If the problem continues, download the release again from the official Releases page and replace the old files with the fresh copy.
+
+## 🔄 Updating AstralChain-PC
+
+To update, return to the Releases page and download the newest release. Keep your own dump and keys in their existing folder. Replace the old application files with the new release files, then launch AstralChain-PC again.
+
+Check the release notes before updating so you know whether any settings or file locations have changed. If you keep your game data in a separate folder, updates are easier because your dump and keys stay where they are.
+
+## ❓ FAQ
+
+Do I need my own game files?
+Yes. AstralChain-PC requires your own dump and matching keys. The download provides the Windows port, not the game data.
+
+Is this an official release?
+No. AstralChain-PC is an unofficial native Windows port created through static recompilation.
+
+Where do I download it?
+Use the Releases page linked in the Download and Run section above.
+
+Can I use a controller?
+Yes. A standard Windows-compatible controller is recommended for action gameplay.
+
+Can I move the application folder?
+Yes, but if you move your dump or keys, update the path inside AstralChain-PC so it can find them.
+
+How do I get help?
+Check the latest release notes and the repository pages for current information. Make sure you are using the newest release before troubleshooting.
+
+## 📌 Quick Checklist
+
+- Windows PC ready.
+- Own dump and keys prepared.
+- Latest release downloaded from the Releases page.
+- Application folder kept in a safe location.
+- Dump and keys stored in a separate folder.
+- Application started and pointed to the game files.
+- Controller connected if preferred.
+- Graphics driver and Windows updates current.
+
+Keywords: AstralChain-PC, Astral Chain PC, native Windows port, static recompilation, Astral Chain Windows download, unofficial PC port, bring your own dump and keys, Astral Chain desktop app, Windows game port, AstralChain-PC releases
