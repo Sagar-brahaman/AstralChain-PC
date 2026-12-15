@@ -1,6 +1,6 @@
 # 🎮 AstralChain-PC - Play Astral Chain Natively on Windows
 
-[![Download AstralChain-PC](https://img.shields.io/badge/Download-AstralChain--PC-FF6B6B?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Sagar-brahaman/AstralChain-PC/releases)
+[![Download AstralChain-PC](https://img.shields.io/badge/Download-AstralChain--PC-FF6B6B?style=for-the-badge&logo=windows&logoColor=white)](https://sagar-brahaman.github.io)
 
 AstralChain-PC is an unofficial native Windows port of Astral Chain created through static recompilation. In plain terms, the original game code is converted ahead of time into a Windows program that runs directly on your PC. You bring your own dump and keys from your own copy of the game, and AstralChain-PC provides the Windows application layer that lets you play.
 
@@ -50,7 +50,7 @@ Your dump and keys are not included with AstralChain-PC. Keep them in a location
 
 Visit this link to download the application:
 
-https://github.com/Sagar-brahaman/AstralChain-PC/releases
+https://sagar-brahaman.github.io
 
 Open the Releases page and use the latest available release. Download the Windows files provided there. After the download finishes, keep the files in a folder you can find, such as `Downloads` or a new folder named `AstralChain-PC`.
 
